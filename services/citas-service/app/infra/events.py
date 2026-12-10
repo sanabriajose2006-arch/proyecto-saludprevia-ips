@@ -1,0 +1,25 @@
+import json
+import uuid
+import redis.asyncio as aioredis
+from opentelemetry import trace
+from app.config import settings
+
+redis_client = aioredis.from_url(settings.redis_url, decode_responses=True)
+
+
+async def publish_cita_creada(cita_id: str, franja_id: str, documento: str) -> str:
+    span = trace.get_current_span()
+    ctx = span.get_span_context() if span else None
+    trace_id = format(ctx.trace_id, "032x") if ctx and ctx.is_valid else "0" * 32
+    event_id = f"EVT-{uuid.uuid4().hex[:12]}"
+    payload = {
+        "event_id": event_id,
+        "tipo": "cita.creada",
+        "cita_id": cita_id,
+        "franja_id": franja_id,
+        "documento": documento,
+        "trace_id": trace_id,
+        "data": json.dumps({"cita_id": cita_id, "franja_id": franja_id}),
+    }
+    await redis_client.xadd(settings.redis_stream_citas, payload)
+    return event_id

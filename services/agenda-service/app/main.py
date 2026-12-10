@@ -1,0 +1,19 @@
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+from app.api.routes import router
+from app.config import settings
+from app.infra.db import SessionLocal
+from app.services.agenda_service import seed_initial_franjas
+from app.telemetry import setup_telemetry
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with SessionLocal() as db:
+        await seed_initial_franjas(db)
+    yield
+
+
+app = FastAPI(title="agenda-service", version="1.0.0", lifespan=lifespan)
+setup_telemetry(app, settings.service_name, settings.otel_exporter_otlp_endpoint, settings.log_level)
+app.include_router(router)

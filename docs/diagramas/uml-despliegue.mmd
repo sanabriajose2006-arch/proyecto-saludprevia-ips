@@ -1,0 +1,42 @@
+flowchart TB
+    subgraph host ["Host Docker Engine (docker-compose.yml)"]
+        subgraph net_ext ["Red: edge_net (Exposición controlada)"]
+            n_traefik["<<container>> Traefik v3<br/>Puertos: 80:80, 8080:8080"]
+            n_kc["<<container>> Keycloak 26<br/>Puerto: 8081:8080"]
+            n_graf["<<container>> Grafana<br/>Puerto: 3000:3000"]
+        end
+
+        subgraph net_int ["Red: internal_net (Aislada del host)"]
+            n_bff["<<container>> ips-bff :8000"]
+            n_pub["<<container>> api-publica :8004"]
+            n_ag["<<container>> agenda-service :8001"]
+            n_ep["<<container>> eps-auth-service :8002"]
+            n_ci["<<container>> citas-service :8003"]
+            n_pg["<<database>> PostgreSQL 17 :5432<br/>Volumen: pg_data"]
+            n_rd["<<broker>> Redis 8 :6379<br/>Volumen: redis_data"]
+            n_otel["<<observability>> OTel Collector :4317/4318"]
+            n_tempo["<<observability>> Tempo :3200"]
+            n_prom["<<observability>> Prometheus :9090"]
+        end
+    end
+
+    n_traefik --> n_bff
+    n_traefik --> n_pub
+    n_bff --> n_ag
+    n_bff --> n_ep
+    n_bff --> n_ci
+    n_pub --> n_ag
+    n_pub --> n_ep
+    n_pub --> n_kc
+    n_ag --> n_pg
+    n_ep --> n_pg
+    n_ci --> n_pg
+    n_ci --> n_rd
+    n_bff -.-> n_otel
+    n_pub -.-> n_otel
+    n_ag -.-> n_otel
+    n_ep -.-> n_otel
+    n_ci -.-> n_otel
+    n_otel --> n_tempo
+    n_prom --> n_graf
+    n_tempo --> n_graf

@@ -1,0 +1,24 @@
+flowchart TB
+    bff["ips-bff :8000"]
+
+    subgraph citas_container ["citas-service [Contenedor FastAPI 0.151]"]
+        api["Citas Router (/citas, /health, /ready)<br/>[app/api/]"]
+        svc["GestionCitasService<br/>[app/services/]"]
+        dom["Entidad Cita & Reglas Dominio<br/>[app/domain/]"]
+        repo["Repositorio SQLAlchemy 2.1<br/>[app/infra/repository.py]"]
+        prod["RedisStreamPublisher<br/>[app/infra/events.py]"]
+        worker["RecordatoriosConsumer (Idempotente)<br/>[app/services/worker.py]"]
+    end
+
+    pg[("PostgreSQL 17<br/>esquema: citas")]
+    redis[("Redis 8 Streams<br/>stream:citas")]
+
+    bff -->|"POST /citas"| api
+    api --> svc
+    svc --> dom
+    svc --> repo
+    svc --> prod
+    repo -->|"INSERT citas & auditoria"| pg
+    prod -->|"XADD cita.creada"| redis
+    redis -->|"XREADGROUP"| worker
+    worker -->|"Verifica eventos_procesados"| repo

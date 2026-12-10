@@ -1,0 +1,16 @@
+[project]
+name = "saludprevia-ips"
+version = "1.0.0"
+description = "Plataforma de agendamiento y gestión de citas médicas - SaludPrevia IPS"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["services"]

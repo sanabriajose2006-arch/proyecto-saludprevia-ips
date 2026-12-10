@@ -1,0 +1,16 @@
+flowchart TB
+    paciente["Paciente / Recepcionista<br/>[Persona]<br/>Consulta cupos disponibles y agenda citas médicas"]
+    eps["EPS Contratante (4 EPS)<br/>[Sistema Externo]<br/>Consulta ocupación agregada y autorizaciones"]
+    notif["Canal de Notificaciones<br/>[Sistema Externo Simulado]<br/>Procesa recordatorios de citas"]
+
+    subgraph sistema ["SaludPrevia IPS Cloud [Sistema de Software]"]
+        ips["Plataforma de Agendamiento SaludPrevia IPS<br/>Centraliza 6 sedes, valida EPS, reserva citas y expone API pública"]
+    end
+
+    keycloak["Keycloak 26 (OIDC / OAuth 2.1)<br/>[Sistema de Identidad]<br/>Emite tokens JWT y publica JWKS"]
+
+    paciente -->|"Busca cupos y reserva citas<br/>[HTTPS / REST JSON]"| ips
+    eps -->|"Consulta ocupación y autorizaciones<br/>[HTTPS / REST + Bearer JWT]"| ips
+    ips -->|"Valida tokens y JWKS<br/>[OIDC / HTTP]"| keycloak
+    eps -->|"Solicita token Access<br/>[OAuth 2.1 Client Credentials / PKCE]"| keycloak
+    ips -->|"Emite evento cita.creada<br/>[Asíncrono]"| notif

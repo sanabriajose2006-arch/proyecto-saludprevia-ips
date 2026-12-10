@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor C as Paciente / Web
+    participant B as ips-bff
+    participant CB as CircuitBreaker
+    participant E as eps-auth-service
+
+    Note over CB: Estado inicial: CLOSED
+
+    C->>B: POST /bff/v1/citas
+    B->>CB: Ejecutar validar_eps()
+    CB->>E: GET /validaciones (Intento 1 + Retry backoff)
+    E--xCB: ConnectError / Timeout
+
+    Note over CB: Umbral de fallos alcanzado -> Estado: OPEN
+
+    CB-->>B: CircuitOpenError (Fallback)
+    B-->>C: 503 Service Unavailable (Servicio EPS temporalmente degradado)
+
+    C->>B: POST /bff/v1/citas (siguiente petición)
+    B->>CB: Ejecutar validar_eps()
+    Note over CB: Estado OPEN: Fail-fast (< 20 ms) sin llamar a E
+    CB-->>B: CircuitOpenError inmediato
+    B-->>C: 503 Service Unavailable
+
+    Note over CB: Ventana de espera expirada -> Estado: HALF-OPEN
+    C->>B: POST /bff/v1/citas (eps-auth-service restablecido)
+    B->>CB: Ejecutar validar_eps()
+    CB->>E: GET /validaciones
+    E-->>CB: 200 OK (autorizado: true)
+    Note over CB: Éxito confirmado -> Estado: CLOSED
+    CB-->>B: Respuesta válida
+    B-->>C: 201 Created

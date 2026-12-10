@@ -1,0 +1,283 @@
+openapi: 3.1.0
+info:
+  title: SaludPrevia IPS — API Pública para EPS
+  version: 1.0.0
+  description: >
+    API B2B expuesta por el servicio api-publica para que las EPS contratantes
+    consulten ocupación agregada de agenda y estado de autorizaciones sin
+    exposición de datos clínicos sensibles (Ley 1581 de 2012, RNF-A6).
+  contact:
+    name: José Luis Pineda Sanabria
+servers:
+  - url: http://localhost/public
+    description: Edge Server local (Traefik v3)
+
+security:
+  - oauth2Keycloak: []
+
+paths:
+  /v1/ocupacion:
+    get:
+      summary: Consultar ocupación agregada de agenda por sede y especialidad
+      operationId: getOcupacionAgregada
+      tags:
+        - Agenda Pública
+      security:
+        - oauth2Keycloak:
+            - agenda:read
+      parameters:
+        - name: sede_id
+          in: query
+          required: false
+          description: Identificador de la sede (ej. bogota-norte, soacha)
+          schema:
+            type: string
+            example: bogota-norte
+        - name: especialidad
+          in: query
+          required: false
+          description: Especialidad médica a filtrar
+          schema:
+            type: string
+            example: Medicina General
+      responses:
+        '200':
+          description: Resumen agregado de ocupación (sin datos clínicos de pacientes)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcupacionAgregadaResponse'
+              example:
+                fecha_consulta: '2026-12-09T18:00:00Z'
+                total_cupos: 120
+                cupos_ocupados: 84
+                cupos_disponibles: 36
+                porcentaje_ocupacion: 70.0
+                detalle_sedes:
+                  - sede_id: bogota-norte
+                    especialidad: Medicina General
+                    total: 60
+                    disponibles: 18
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /v1/autorizaciones/{codigo}:
+    get:
+      summary: Consultar estado de una autorización EPS (sin datos clínicos)
+      operationId: getEstadoAutorizacion
+      tags:
+        - Autorizaciones EPS
+      security:
+        - oauth2Keycloak:
+            - eps:read
+      parameters:
+        - name: codigo
+          in: path
+          required: true
+          description: Código alfanumérico de la autorización emitida por la EPS
+          schema:
+            type: string
+            pattern: '^[A-Z0-9-]{4,32}$'
+            example: AUT-2026-001
+      responses:
+        '200':
+          description: Estado vigente de la autorización
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutorizacionEstadoResponse'
+              example:
+                codigo: AUT-2026-001
+                eps_codigo: EPS-SANITAS
+                especialidad: Medicina General
+                estado: VIGENTE
+                vigente_hasta: '2027-01-31'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    oauth2Keycloak:
+      type: oauth2
+      description: Autenticación OAuth 2.1 / OIDC emitida por Keycloak 26 (realm saludprevia)
+      flows:
+        clientCredentials:
+          tokenUrl: http://localhost:8081/realms/saludprevia/protocol/openid-connect/token
+          scopes:
+            agenda:read: Lectura de ocupación agregada de agenda
+            eps:read: Consulta de estado de autorizaciones EPS
+        authorizationCode:
+          authorizationUrl: http://localhost:8081/realms/saludprevia/protocol/openid-connect/auth
+          tokenUrl: http://localhost:8081/realms/saludprevia/protocol/openid-connect/token
+          scopes:
+            agenda:read: Lectura de ocupación agregada de agenda
+            eps:read: Consulta de estado de autorizaciones EPS
+
+  schemas:
+    OcupacionSedeItem:
+      type: object
+      required: [sede_id, especialidad, total, disponibles]
+      properties:
+        sede_id:
+          type: string
+        especialidad:
+          type: string
+        total:
+          type: integer
+          minimum: 0
+        disponibles:
+          type: integer
+          minimum: 0
+
+    OcupacionAgregadaResponse:
+      type: object
+      required:
+        - fecha_consulta
+        - total_cupos
+        - cupos_ocupados
+        - cupos_disponibles
+        - porcentaje_ocupacion
+        - detalle_sedes
+      properties:
+        fecha_consulta:
+          type: string
+          format: date-time
+        total_cupos:
+          type: integer
+        cupos_ocupados:
+          type: integer
+        cupos_disponibles:
+          type: integer
+        porcentaje_ocupacion:
+          type: number
+          format: float
+        detalle_sedes:
+          type: array
+          items:
+            $ref: '#/components/schemas/OcupacionSedeItem'
+
+    AutorizacionEstadoResponse:
+      type: object
+      required: [codigo, eps_codigo, especialidad, estado, vigente_hasta]
+      properties:
+        codigo:
+          type: string
+        eps_codigo:
+          type: string
+        especialidad:
+          type: string
+        estado:
+          type: string
+          enum: [VIGENTE, USADA, VENCIDA, ANULADA]
+        vigente_hasta:
+          type: string
+          format: date
+
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        trace_id:
+          type: string
+
+  responses:
+    BadRequest:
+      description: Parámetros de consulta inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: BAD_REQUEST
+            message: Parámetro de consulta malformado
+    Unauthorized:
+      description: Token ausente, expirado o firma JWKS inválida
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: UNAUTHORIZED
+            message: Token Bearer ausente o inválido
+    Forbidden:
+      description: Token válido pero sin el scope requerido
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: FORBIDDEN
+            message: Scope insuficiente para este recurso
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: NOT_FOUND
+            message: Autorización no encontrada
+    Conflict:
+      description: Conflicto de estado del recurso
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: CONFLICT
+            message: La autorización ya fue consumida o anulada
+    UnprocessableEntity:
+      description: Error de validación de esquema
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: VALIDATION_ERROR
+            message: Formato de parámetro inválido
+    TooManyRequests:
+      description: Límite de tasa excedido en el Edge
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: RATE_LIMITED
+            message: Demasiadas solicitudes, intente nuevamente
+    InternalError:
+      description: Error interno inesperado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            code: INTERNAL_ERROR
+            message: Error interno del servidor

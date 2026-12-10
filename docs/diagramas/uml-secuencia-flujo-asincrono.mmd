@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant S as citas-service (API)
+    participant R as Redis 8 Streams
+    participant W as recordatorios-worker
+    participant DB as PostgreSQL (citas)
+
+    S->>DB: INSERT INTO citas + auditoria_eventos
+    S->>R: XADD stream:citas {event_id, cita_id, tipo: "cita.creada", trace_id}
+    S-->>S: Retorna 201 Created sin bloquear al cliente
+
+    loop Consumo asíncrono (Consumer Group)
+        W->>R: XREADGROUP GROUP citas-cg worker-1 STREAMS stream:citas >
+        R-->>W: Mensaje (event_id, cita_id)
+        W->>DB: SELECT 1 FROM eventos_procesados WHERE event_id = ?
+        alt Evento nuevo (no procesado)
+            W->>DB: INSERT INTO auditoria_eventos (recordatorio enviado)
+            W->>DB: INSERT INTO eventos_procesados (event_id)
+            W->>R: XACK stream:citas citas-cg msg_id
+        else Evento duplicado (idempotencia)
+            W->>R: XACK stream:citas citas-cg msg_id
+        end
+    end

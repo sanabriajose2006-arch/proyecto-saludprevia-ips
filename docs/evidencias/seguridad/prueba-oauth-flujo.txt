@@ -1,0 +1,7 @@
+1. Acceso directo puerto 8001 (RT-04): status=0 (bloqueado)
+2. GET /bff/v1/cupos: 200 [{"id":"FR-BOG-001","sede_id":"bogota-norte","especialidad":"Medicina General","profesional_nombre":"Dra. Laura Martínez","fecha_hora_inicio":"2026-12-11T17:00:00Z","fecha_hora_fin...
+3. POST /bff/v1/citas (flujo completo): 201 {"cita":{"id":"CIT-B856227AF5","franja_id":"FR-BOG-001","afiliado_documento":"10203040","eps_codigo":"EPS-SANITAS","autorizacion_codigo":null,"estado":"RESERVADA","creada_en":"2026-12-10T17:16:40.639759Z"},"cupo":{"id":"FR-BOG-001","sede_id":"bogota-norte","especialidad":"Medicina General","profesional_nombre":"Dra. Laura Martínez","fecha_hora_inicio":"2026-12-11T17:00:00Z","fecha_hora_fin":"2026-12-11T17:30:00Z","disponible":false},"circuit_breaker_state":"CLOSED"}
+4. GET /public/v1/ocupacion sin token: 401 {"detail":"Token Bearer ausente"}
+5. GET /public/v1/ocupacion sin scope: 403 {"detail":"Scope insuficiente: se requiere 'agenda:read'"}
+6. GET /public/v1/ocupacion con scope agenda:read: 200 {"total_cupos":3,"cupos_ocupados":1,"cupos_disponibles":2,"porcentaje_ocupacion":33.33,"detalle_sedes":[{"sede_id":"bogota-norte","especialidad":"Medicina General","total":2,"disponibles":1},{"sede_id":"soacha","especialidad":"Pediatría","total":1,"disponibles":1}],"fecha_consulta":"2026-12-10T17:16:41.404938+00:00"}
+7. GET /public/v1/autorizaciones/AUT-2026-001 con scope eps:read: 200 {"codigo":"AUT-2026-001","eps_codigo":"EPS-SURA","especialidad":"Pediatría","estado":"VIGENTE","vigente_hasta":"2027-02-08"}

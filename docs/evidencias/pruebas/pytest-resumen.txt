@@ -1,0 +1,237 @@
+﻿
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+proyecto-saludprevia-ips\services\agenda-service\tests\unit\test_domain.py::test_reservar_cupo_disponible PASSED [ 33%]
+proyecto-saludprevia-ips\services\agenda-service\tests\unit\test_domain.py::test_reservar_cupo_ocupado_lanza_error PASSED [ 66%]
+proyecto-saludprevia-ips\services\agenda-service\tests\unit\test_domain.py::test_calcular_resumen_ocupacion PASSED [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                                                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------------------------------
+proyecto-saludprevia-ips\services\agenda-service\app\domain\models.py      29      0   100%
+-----------------------------------------------------------------------------------------------------
+TOTAL                                                                      29      0   100%
+============================== 3 passed in 0.06s ==============================
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+proyecto-saludprevia-ips\services\eps-auth-service\tests\unit\test_domain.py::test_cobertura_medicina_general_afiliado_activo PASSED [ 33%]
+proyecto-saludprevia-ips\services\eps-auth-service\tests\unit\test_domain.py::test_cobertura_afiliado_inactivo_rechazada PASSED [ 66%]
+proyecto-saludprevia-ips\services\eps-auth-service\tests\unit\test_domain.py::test_cobertura_especialidad_con_autorizacion_vigente PASSED [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                                                      Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------------------------------------
+proyecto-saludprevia-ips\services\eps-auth-service\app\domain\models.py      27      3    89%   33, 35, 37
+-------------------------------------------------------------------------------------------------------
+TOTAL                                                                        27      3    89%
+============================== 3 passed in 0.05s ==============================
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+proyecto-saludprevia-ips\services\citas-service\tests\unit\test_domain.py::test_crear_cita_valida PASSED [ 33%]
+proyecto-saludprevia-ips\services\citas-service\tests\unit\test_domain.py::test_crear_cita_campos_faltantes_error PASSED [ 66%]
+proyecto-saludprevia-ips\services\citas-service\tests\unit\test_domain.py::test_confirmar_recordatorio PASSED [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                                                   Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------------------------------
+proyecto-saludprevia-ips\services\citas-service\app\domain\models.py      21      0   100%
+----------------------------------------------------------------------------------------------------
+TOTAL                                                                     21      0   100%
+============================== 3 passed in 0.05s ==============================
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_health_y_ready PASSED [ 25%]
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_flujo_principal_agendamiento_integrado PASSED [ 50%]
+proyecto-saludprevia-ips\services\ips-bff\tests\unit\test_resilience.py::test_circuit_breaker_abre_y_recupera PASSED [ 75%]
+proyecto-saludprevia-ips\services\ips-bff\tests\unit\test_resilience.py::test_circuit_breaker_rechaza_inmediato_cuando_abierto PASSED [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                                                 Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------------------------
+proyecto-saludprevia-ips\services\ips-bff\app\domain\resilience.py      50      3    94%   30, 59-60
+--------------------------------------------------------------------------------------------------
+TOTAL                                                                   50      3    94%
+============================== 4 passed in 0.96s ==============================
+python : --- Logging error ---
+En línea: 7 Carácter: 12
++     $res = python -m pytest "proyecto-saludprevia-ips\services\$svc\t ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (--- Logging error ---:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Traceback (most recent call last):
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\exporter.py", line 434, in _export
+    self._client.Export(
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\grpc\_channel.py", line 1168, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\grpc\_channel.py", line 999, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup failed for 
+otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]"
+	debug_error_string = "UNAVAILABLE:errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup 
+failed for otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 
+11001)]"
+>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\logging\__init__.py", line 
+1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1032, in 
+_bootstrap
+    self._bootstrap_inner()
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1075, in 
+_bootstrap_inner
+    self.run()
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1012, in 
+run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\sdk\_shared_internal\__init__.py", line 173, in worker
+    self._export(BatchExportStrategy.EXPORT_ALL)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\sdk\_shared_internal\__init__.py", line 192, in _export
+    self._exporter.export(batch)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\trace_exporter\__init__.py", line 138, in export
+    return self._export(spans)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\exporter.py", line 488, in _export
+    logger.warning(
+Message: 'Transient error %s encountered while exporting %s to %s, retrying in %.2fs. Error details: %s'
+Arguments: (<StatusCode.UNAVAILABLE: (14, 'unavailable')>, 'traces', 'otel-collector:4317', 1.161957612785017, 'errors 
+resolving otel-collector:4317: [field:hostname lookup error:Address lookup failed for otel-collector:4317 os_error: 
+UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]')
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\exporter.py", line 434, in _export
+    self._client.Export(
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\grpc\_channel.py", line 1168, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\grpc\_channel.py", line 999, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup failed for 
+otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]"
+	debug_error_string = "UNAVAILABLE:errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup 
+failed for otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 
+11001)]"
+>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\logging\__init__.py", line 
+1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1032, in 
+_bootstrap
+    self._bootstrap_inner()
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1075, in 
+_bootstrap_inner
+    self.run()
+  File "C:\Program 
+Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1012, in 
+run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\sdk\_shared_internal\__init__.py", line 173, in worker
+    self._export(BatchExportStrategy.EXPORT_ALL)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\sdk\_shared_internal\__init__.py", line 192, in _export
+    self._exporter.export(batch)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\trace_exporter\__init__.py", line 138, in export
+    return self._export(spans)
+  File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
+ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\exporter.py", line 477, in _export
+    logger.error(
+Message: 'Failed to export %s to %s, error code: %s, error details: %s'
+Arguments: ('traces', 'otel-collector:4317', <StatusCode.UNAVAILABLE: (14, 'unavailable')>, 'errors resolving 
+otel-collector:4317: [field:hostname lookup error:Address lookup failed for otel-collector:4317 os_error: 
+UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]')
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+proyecto-saludprevia-ips\services\api-publica\tests\unit\test_security.py::test_verificar_scope_valido PASSED [ 25%]
+proyecto-saludprevia-ips\services\api-publica\tests\unit\test_security.py::test_verificar_scope_insuficiente_lanza_403 PASSED [ 50%]
+proyecto-saludprevia-ips\services\api-publica\tests\unit\test_security.py::test_require_scope_sin_token_lanza_401 PASSED [ 75%]
+proyecto-saludprevia-ips\services\api-publica\tests\unit\test_security.py::test_require_scope_token_valido_con_jwks_mock PASSED [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                                                   Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------------------------------
+proyecto-saludprevia-ips\services\api-publica\app\domain\security.py      28      5    82%   13-15, 44-45
+----------------------------------------------------------------------------------------------------
+TOTAL                                                                     28      5    82%
+============================== 4 passed in 0.51s ==============================

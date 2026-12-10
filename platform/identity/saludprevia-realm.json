@@ -1,0 +1,75 @@
+{
+  "realm": "saludprevia",
+  "enabled": true,
+  "sslRequired": "none",
+  "clientScopes": [
+    {
+      "name": "agenda:read",
+      "description": "Lectura de ocupación agregada de agenda",
+      "protocol": "openid-connect",
+      "attributes": { "include.in.token.scope": "true" }
+    },
+    {
+      "name": "eps:read",
+      "description": "Consulta de estado de autorizaciones EPS",
+      "protocol": "openid-connect",
+      "attributes": { "include.in.token.scope": "true" }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "eps-client",
+      "name": "EPS Contratante B2B",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "eps-client-secret-2026",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost/*"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "email"],
+      "optionalClientScopes": ["agenda:read", "eps:read"],
+      "protocolMappers": [
+        {
+          "name": "audience-account-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "account",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "ips-web-pkce",
+      "name": "Portal Web SaludPrevia (PKCE)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost/*"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "paciente.demo",
+      "enabled": true,
+      "email": "paciente@saludprevia.co",
+      "firstName": "Carlos",
+      "lastName": "Gómez",
+      "credentials": [
+        { "type": "password", "value": "Paciente2026*", "temporary": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+flowchart TB
+    cli["Cliente Web / Móvil"]
+    eps["Consumidor EPS Externa"]
+
+    subgraph edge_zone ["Red Externa (edge_net)"]
+        traefik["Traefik v3<br/>[Edge Server / API Gateway]<br/>Puerto 80 (único punto de entrada)"]
+        kc["Keycloak 26<br/>[Proveedor OIDC / JWT]<br/>Puerto 8081"]
+    end
+
+    subgraph app_zone ["Red Interna (internal_net) - Sin puertos al exterior"]
+        bff["ips-bff<br/>[FastAPI 0.151 / Python 3.13]<br/>Orquestador + Circuit Breaker"]
+        pub["api-publica<br/>[FastAPI 0.151 / Python 3.13]<br/>API B2B EPS + Validación JWKS"]
+
+        agenda["agenda-service<br/>[Core - FastAPI 0.151]<br/>Sedes, médicos y cupos"]
+        eps_svc["eps-auth-service<br/>[Core - FastAPI 0.151]<br/>Afiliados y autorizaciones"]
+        citas["citas-service<br/>[Core - FastAPI 0.151]<br/>Citas, auditoría y worker"]
+
+        pg[("PostgreSQL 17<br/>Esquemas aislados:<br/>agenda | eps | citas | keycloak")]
+        redis[("Redis 8 Streams<br/>stream:citas")]
+    end
+
+    subgraph obs_zone ["Observabilidad (internal_net)"]
+        otel["OTel Collector"]
+        tempo["Tempo (Trazas)"]
+        prom["Prometheus (RED)"]
+        graf["Grafana (Puerto 3000)"]
+    end
+
+    cli -->|"HTTP /bff/*"| traefik
+    eps -->|"HTTP /public/v1/*"| traefik
+    eps -->|"OAuth 2.1 Token"| kc
+
+    traefik -->|"/bff/*"| bff
+    traefik -->|"/public/*"| pub
+
+    bff -->|"HTTP/REST"| agenda
+    bff -->|"HTTP/REST + CB"| eps_svc
+    bff -->|"HTTP/REST"| citas
+
+    pub -->|"HTTP/REST"| agenda
+    pub -->|"HTTP/REST"| eps_svc
+    pub -->|"JWKS"| kc
+
+    agenda -->|"SQLAlchemy 2.1"| pg
+    eps_svc -->|"SQLAlchemy 2.1"| pg
+    citas -->|"SQLAlchemy 2.1"| pg
+    citas -->|"XADD / XREADGROUP"| redis
+
+    bff -.->|"OTLP"| otel
+    pub -.->|"OTLP"| otel
+    agenda -.->|"OTLP"| otel
+    eps_svc -.->|"OTLP"| otel
+    citas -.->|"OTLP"| otel
+    otel --> tempo
+    prom -->|"/metrics"| graf
+    tempo --> graf

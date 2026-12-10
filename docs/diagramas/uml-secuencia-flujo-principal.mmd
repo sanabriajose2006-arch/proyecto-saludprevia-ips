@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor C as Paciente / Web
+    participant T as Traefik v3
+    participant B as ips-bff
+    participant A as agenda-service
+    participant E as eps-auth-service
+    participant S as citas-service
+
+    C->>T: POST /bff/v1/citas (franja_id, documento, eps)
+    T->>B: Forward + traceparent
+    B->>A: GET /cupos/{franja_id}
+    A-->>B: 200 OK (disponible: true)
+
+    B->>E: GET /validaciones?documento=...&eps=...
+    alt Afiliado activo y autorizado
+        E-->>B: 200 OK (autorizado: true)
+        B->>S: POST /citas (franja_id, documento, eps, trace_id)
+        S->>A: PATCH /cupos/{franja_id}/reservar
+        A-->>S: 200 OK (ocupado)
+        S-->>B: 201 Created (cita_id, estado: RESERVADA)
+        B-->>T: 201 Created
+        T-->>C: 201 Created (Cita confirmada)
+    else No autorizado en EPS
+        E-->>B: 200 OK (autorizado: false)
+        B-->>T: 422 Unprocessable Entity
+        T-->>C: 422 (Usuario sin autorización vigente)
+    end

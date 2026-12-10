@@ -1,0 +1,49 @@
+name: CI — SaludPrevia IPS
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar herramientas de prueba y lint
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest pytest-asyncio pytest-cov fastapi pydantic-settings httpx pyjwt[crypto]
+
+      - name: Linter (ruff)
+        run: ruff check services/ scripts/
+
+      - name: Pruebas unitarias y de integración
+        run: |
+          for svc in agenda-service eps-auth-service citas-service ips-bff api-publica; do
+            echo "Probando $svc..."
+            PYTHONPATH="services/$svc" pytest "services/$svc/tests" --cov="services/$svc/app/domain" --cov-report=term-missing
+          done
+
+  build-images:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service:
+          - agenda-service
+          - eps-auth-service
+          - citas-service
+          - ips-bff
+          - api-publica
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image (${{ matrix.service }})
+        run: docker build -t saludprevia/${{ matrix.service }}:ci ./services/${{ matrix.service }}

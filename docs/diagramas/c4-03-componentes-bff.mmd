@@ -1,0 +1,27 @@
+flowchart TB
+    traefik["Traefik v3"]
+
+    subgraph bff_container ["ips-bff [Contenedor FastAPI 0.151]"]
+        router["API Router (/bff/v1/cupos, /bff/v1/citas)<br/>[app/api/]"]
+        orch["OrquestadorAgendamiento<br/>[app/services/]"]
+        domain["ReglasReserva & DTOs<br/>[app/domain/]"]
+        cb["CircuitBreaker & Retry<br/>[app/services/resilience.py]"]
+        http_cli["Clientes HTTPX + OTel<br/>[app/infra/clients.py]"]
+        cfg["Settings & Telemetry<br/>[config.py / telemetry.py]"]
+    end
+
+    agenda["agenda-service :8001"]
+    eps["eps-auth-service :8002"]
+    citas["citas-service :8003"]
+
+    traefik -->|"HTTP/JSON"| router
+    router --> orch
+    orch --> domain
+    orch --> cb
+    orch --> http_cli
+    cb --> http_cli
+    router -.-> cfg
+
+    http_cli -->|"GET /cupos"| agenda
+    http_cli -->|"GET /validaciones (protegido CB)"| eps
+    http_cli -->|"POST /citas"| citas

@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph Gateway ["Edge"]
+        T["<<component>><br/>Traefik v3"]
+    end
+
+    subgraph BFF_Comp ["Servicio Compuesto"]
+        BFF["<<component>><br/>ips-bff"]
+    end
+
+    subgraph Pub_Comp ["API Externa"]
+        PUB["<<component>><br/>api-publica"]
+    end
+
+    subgraph Core_Comps ["Servicios Core"]
+        AG["<<component>><br/>agenda-service"]
+        EP["<<component>><br/>eps-auth-service"]
+        CI["<<component>><br/>citas-service"]
+    end
+
+    T -->|"IEdgeBFF (HTTP)"| BFF
+    T -->|"IEdgePublicAPI (HTTP)"| PUB
+
+    BFF -->|"IAgendaQuery (REST)"| AG
+    BFF -->|"IEpsValidation (REST + CB)"| EP
+    BFF -->|"ICitasCommand (REST)"| CI
+
+    PUB -->|"IAgendaOcupacion (REST)"| AG
+    PUB -->|"IEpsAutorizacion (REST)"| EP
