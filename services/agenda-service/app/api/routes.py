@@ -1,11 +1,12 @@
 from datetime import datetime
+
+from app.domain.security import Identidad, identidad_actual
+from app.infra.db import get_db
+from app.services import agenda_service
 from fastapi import APIRouter, Depends, HTTPException, Security, status
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.domain.security import Identidad, identidad_actual
-from app.infra.db import get_db
-from app.services import agenda_service
 
 router = APIRouter()
 

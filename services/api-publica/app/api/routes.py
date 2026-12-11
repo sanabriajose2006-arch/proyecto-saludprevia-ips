@@ -1,8 +1,9 @@
 import logging
-from fastapi import APIRouter, Depends, HTTPException, status
+
 import httpx
 from app.config import settings
 from app.domain.security import require_scope
+from fastapi import APIRouter, Depends, HTTPException, status
 
 logger = logging.getLogger("api-publica")
 router = APIRouter(prefix="/v1")

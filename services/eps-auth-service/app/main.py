@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+
 from app.api.routes import router
 from app.config import settings
 from app.infra.db import SessionLocal
 from app.services.eps_service import seed_initial_eps
 from app.telemetry import setup_telemetry
+from fastapi import FastAPI
 
 
 @asynccontextmanager

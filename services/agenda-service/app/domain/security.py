@@ -1,8 +1,8 @@
-from fastapi import Depends, HTTPException, Security, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer, SecurityScopes
 import jwt
-from pydantic import BaseModel, ConfigDict
 from app.config import settings
+from fastapi import HTTPException, Security, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer, SecurityScopes
+from pydantic import BaseModel, ConfigDict
 
 bearer_scheme = HTTPBearer(auto_error=False)
 

@@ -1,13 +1,14 @@
-from datetime import datetime, timezone
 import json
 import uuid
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
-from opentelemetry import trace
+from datetime import datetime, timezone
+
 from app.domain.models import CitaDomain
 from app.infra.db import AuditoriaEventoORM, CitaORM
 from app.infra.events import publish_cita_creada
+from opentelemetry import trace
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 tracer = trace.get_tracer("citas-service")
 

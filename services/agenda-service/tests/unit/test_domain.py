@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+
 import pytest
 from app.domain.models import FranjaCupoDomain, calcular_resumen_ocupacion
 

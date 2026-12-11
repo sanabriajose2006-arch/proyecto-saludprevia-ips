@@ -5,7 +5,7 @@ description = "Plataforma de agendamiento y gestión de citas médicas - SaludPr
 requires-python = ">=3.13"
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py313"
 
 [tool.ruff.lint]

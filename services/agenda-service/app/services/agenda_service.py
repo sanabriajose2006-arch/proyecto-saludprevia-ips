@@ -1,9 +1,10 @@
-from datetime import datetime, timezone, timedelta
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
-from opentelemetry import trace
+from datetime import datetime, timedelta, timezone
+
 from app.domain.models import FranjaCupoDomain, calcular_resumen_ocupacion
 from app.infra.db import FranjaCupoORM
+from opentelemetry import trace
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 tracer = trace.get_tracer("agenda-service")
 

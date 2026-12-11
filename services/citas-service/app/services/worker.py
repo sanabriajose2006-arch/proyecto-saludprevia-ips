@@ -1,8 +1,9 @@
 import asyncio
-from datetime import datetime, timezone
 import json
 import logging
 import uuid
+from datetime import datetime, timezone
+
 import redis.asyncio as aioredis
 from app.config import settings
 from app.infra.db import AuditoriaEventoORM, EventoProcesadoORM, SessionLocal

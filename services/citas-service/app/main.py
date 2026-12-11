@@ -1,12 +1,13 @@
 import asyncio
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
-from sqlalchemy import text
+
 from app.api.routes import router
 from app.config import settings
 from app.infra.db import Base, engine
 from app.services.worker import run_recordatorios_worker
 from app.telemetry import setup_telemetry
+from fastapi import FastAPI
+from sqlalchemy import text
 
 
 @asynccontextmanager

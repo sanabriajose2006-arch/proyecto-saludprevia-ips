@@ -1,8 +1,9 @@
 import json
 import uuid
+
 import redis.asyncio as aioredis
-from opentelemetry import trace
 from app.config import settings
+from opentelemetry import trace
 
 redis_client = aioredis.from_url(settings.redis_url, decode_responses=True) if settings.redis_url else None
 

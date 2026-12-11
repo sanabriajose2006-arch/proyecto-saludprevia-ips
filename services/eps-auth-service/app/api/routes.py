@@ -1,10 +1,11 @@
 from datetime import date
+
+from app.infra.db import get_db
+from app.services import eps_service
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.infra.db import get_db
-from app.services import eps_service
 
 router = APIRouter()
 
@@ -42,7 +43,11 @@ async def validar(
     db: AsyncSession = Depends(get_db),
 ):
     return await eps_service.validar_afiliado_y_autorizacion(
-        db, documento=documento, eps_codigo=eps_codigo, especialidad=especialidad, autorizacion_codigo=autorizacion_codigo
+        db,
+        documento=documento,
+        eps_codigo=eps_codigo,
+        especialidad=especialidad,
+        autorizacion_codigo=autorizacion_codigo,
     )
 
 

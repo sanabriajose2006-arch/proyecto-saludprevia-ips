@@ -1,7 +1,8 @@
 from unittest.mock import MagicMock, patch
-from fastapi import HTTPException
+
 import pytest
 from app.domain.security import require_scope, verificar_scopes
+from fastapi import HTTPException
 
 
 def test_verificar_scope_valido():

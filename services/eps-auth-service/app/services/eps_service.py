@@ -1,9 +1,10 @@
 from datetime import date, timedelta
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
-from opentelemetry import trace
+
 from app.domain.models import AfiliadoDomain, AutorizacionDomain, validar_cobertura
 from app.infra.db import AfiliadoORM, AutorizacionORM
+from opentelemetry import trace
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 tracer = trace.get_tracer("eps-auth-service")
 

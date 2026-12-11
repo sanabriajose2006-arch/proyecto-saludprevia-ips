@@ -1,6 +1,6 @@
 """Script de verificación de datos iniciales (seed)."""
-import urllib.request
 import json
+import urllib.request
 
 BASE_URL = "http://localhost/bff/v1"
 

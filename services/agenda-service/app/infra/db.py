@@ -1,9 +1,10 @@
 from datetime import datetime
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+
+from app.config import settings
 from sqlalchemy import Boolean, DateTime, Index, String
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-from app.config import settings
 
 
 def _normalize_async_url(raw_url: str) -> tuple[str, dict]:

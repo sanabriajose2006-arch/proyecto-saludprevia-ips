@@ -1,7 +1,7 @@
-from opentelemetry import trace
 from app.config import settings
 from app.domain.resilience import CircuitBreaker, call_with_retry_and_cb
 from app.infra.clients import get_client
+from opentelemetry import trace
 
 tracer = trace.get_tracer("ips-bff")
 eps_cb = CircuitBreaker(

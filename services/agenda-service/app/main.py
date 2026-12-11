@@ -1,11 +1,12 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
-from sqlalchemy import text
+
 from app.api.routes import router
 from app.config import settings
 from app.infra.db import Base, SessionLocal, engine
 from app.services.agenda_service import seed_initial_franjas
 from app.telemetry import setup_telemetry
+from fastapi import FastAPI
+from sqlalchemy import text
 
 
 @asynccontextmanager

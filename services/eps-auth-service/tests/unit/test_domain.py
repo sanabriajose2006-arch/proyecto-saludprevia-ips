@@ -1,4 +1,5 @@
 from datetime import date, timedelta
+
 from app.domain.models import AfiliadoDomain, AutorizacionDomain, validar_cobertura
 
 

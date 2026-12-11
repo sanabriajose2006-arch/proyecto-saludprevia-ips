@@ -1,8 +1,8 @@
-from fastapi import APIRouter, HTTPException, Request, Security, status
-from pydantic import BaseModel
 from app.domain.resilience import CircuitOpenError
 from app.domain.security import Identidad, identidad_actual
 from app.services import orchestrator
+from fastapi import APIRouter, HTTPException, Request, Security, status
+from pydantic import BaseModel
 
 router = APIRouter()
 
