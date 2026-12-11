@@ -2,7 +2,7 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+rootdir: c:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
 configfile: pyproject.toml
 plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
 asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -20,11 +20,11 @@ Name                                                                    Stmts   
 proyecto-saludprevia-ips\services\agenda-service\app\domain\models.py      29      0   100%
 -----------------------------------------------------------------------------------------------------
 TOTAL                                                                      29      0   100%
-============================== 3 passed in 0.06s ==============================
+============================== 3 passed in 0.07s ==============================
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+rootdir: c:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
 configfile: pyproject.toml
 plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
 asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -42,11 +42,11 @@ Name                                                                      Stmts 
 proyecto-saludprevia-ips\services\eps-auth-service\app\domain\models.py      27      3    89%   33, 35, 37
 -------------------------------------------------------------------------------------------------------
 TOTAL                                                                        27      3    89%
-============================== 3 passed in 0.05s ==============================
+============================== 3 passed in 0.07s ==============================
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+rootdir: c:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
 configfile: pyproject.toml
 plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
 asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -61,22 +61,26 @@ ______________ coverage: platform win32, python 3.12.10-final-0 _______________
 
 Name                                                                   Stmts   Miss  Cover   Missing
 ----------------------------------------------------------------------------------------------------
-proyecto-saludprevia-ips\services\citas-service\app\domain\models.py      21      0   100%
+proyecto-saludprevia-ips\services\citas-service\app\domain\models.py      26      3    88%   45-47
 ----------------------------------------------------------------------------------------------------
-TOTAL                                                                     21      0   100%
-============================== 3 passed in 0.05s ==============================
+TOTAL                                                                     26      3    88%
+============================== 3 passed in 0.08s ==============================
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+rootdir: c:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
 configfile: pyproject.toml
 plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
 asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collecting ... collected 4 items
+collecting ... collected 8 items
 
-proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_health_y_ready PASSED [ 25%]
-proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_flujo_principal_agendamiento_integrado PASSED [ 50%]
-proyecto-saludprevia-ips\services\ips-bff\tests\unit\test_resilience.py::test_circuit_breaker_abre_y_recupera PASSED [ 75%]
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_health_y_ready PASSED [ 12%]
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_bff_sin_token_devuelve_401 PASSED [ 25%]
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_bff_token_sin_scope_devuelve_403 PASSED [ 37%]
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_bff_token_audiencia_ajena_devuelve_401 PASSED [ 50%]
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_flujo_principal_agendamiento_integrado PASSED [ 62%]
+proyecto-saludprevia-ips\services\ips-bff\tests\integration\test_flujo_principal.py::test_anti_bola_cita_ajena_devuelve_404 PASSED [ 75%]
+proyecto-saludprevia-ips\services\ips-bff\tests\unit\test_resilience.py::test_circuit_breaker_abre_y_recupera PASSED [ 87%]
 proyecto-saludprevia-ips\services\ips-bff\tests\unit\test_resilience.py::test_circuit_breaker_rechaza_inmediato_cuando_abierto PASSED [100%]
 
 =============================== tests coverage ================================
@@ -85,12 +89,13 @@ ______________ coverage: platform win32, python 3.12.10-final-0 _______________
 Name                                                                 Stmts   Miss  Cover   Missing
 --------------------------------------------------------------------------------------------------
 proyecto-saludprevia-ips\services\ips-bff\app\domain\resilience.py      50      3    94%   30, 59-60
+proyecto-saludprevia-ips\services\ips-bff\app\domain\security.py        27      1    96%   18
 --------------------------------------------------------------------------------------------------
-TOTAL                                                                   50      3    94%
-============================== 4 passed in 0.96s ==============================
+TOTAL                                                                   77      4    95%
+============================== 8 passed in 7.11s ==============================
 python : --- Logging error ---
-En línea: 7 Carácter: 12
-+     $res = python -m pytest "proyecto-saludprevia-ips\services\$svc\t ...
+En línea: 8 Carácter: 12
++     $res = python -m pytest "c:\Users\Sanab\Downloads\TRABAJO BLI\pro ...
 +            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (--- Logging error ---:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
@@ -109,11 +114,10 @@ ges\Python312\site-packages\grpc\_channel.py", line 999, in _end_unary_response_
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
 	status = StatusCode.UNAVAILABLE
-	details = "errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup failed for 
-otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]"
-	debug_error_string = "UNAVAILABLE:errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup 
-failed for otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 
-11001)]"
+	details = "failed to connect to all addresses; last error: UNAVAILABLE: ipv4:127.0.0.1:4317: WSAGetOverlappedResult: 
+Connection refused (Unable to retrieve error string -- 10061)"
+	debug_error_string = "UNAVAILABLE:failed to connect to all addresses; last error: UNAVAILABLE: ipv4:127.0.0.1:4317: 
+WSAGetOverlappedResult: Connection refused (Unable to retrieve error string -- 10061)"
 >
 
 During handling of the above exception, another exception occurred:
@@ -150,9 +154,9 @@ ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\trace_exporte
 ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\exporter.py", line 488, in _export
     logger.warning(
 Message: 'Transient error %s encountered while exporting %s to %s, retrying in %.2fs. Error details: %s'
-Arguments: (<StatusCode.UNAVAILABLE: (14, 'unavailable')>, 'traces', 'otel-collector:4317', 1.161957612785017, 'errors 
-resolving otel-collector:4317: [field:hostname lookup error:Address lookup failed for otel-collector:4317 os_error: 
-UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]')
+Arguments: (<StatusCode.UNAVAILABLE: (14, 'unavailable')>, 'traces', 'localhost:4317', 0.9585670183651311, 'failed to 
+connect to all addresses; last error: UNAVAILABLE: ipv4:127.0.0.1:4317: WSAGetOverlappedResult: Connection refused 
+(Unable to retrieve error string -- 10061)')
 --- Logging error ---
 Traceback (most recent call last):
   File "C:\Users\Sanab\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packa
@@ -168,11 +172,10 @@ ges\Python312\site-packages\grpc\_channel.py", line 999, in _end_unary_response_
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
 	status = StatusCode.UNAVAILABLE
-	details = "errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup failed for 
-otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]"
-	debug_error_string = "UNAVAILABLE:errors resolving otel-collector:4317: [field:hostname lookup error:Address lookup 
-failed for otel-collector:4317 os_error: UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 
-11001)]"
+	details = "failed to connect to all addresses; last error: UNAVAILABLE: ipv4:127.0.0.1:4317: WSAGetOverlappedResult: 
+Connection refused (Unable to retrieve error string -- 10061)"
+	debug_error_string = "UNAVAILABLE:failed to connect to all addresses; last error: UNAVAILABLE: ipv4:127.0.0.1:4317: 
+WSAGetOverlappedResult: Connection refused (Unable to retrieve error string -- 10061)"
 >
 
 During handling of the above exception, another exception occurred:
@@ -209,13 +212,13 @@ ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\trace_exporte
 ges\Python312\site-packages\opentelemetry\exporter\otlp\proto\grpc\exporter.py", line 477, in _export
     logger.error(
 Message: 'Failed to export %s to %s, error code: %s, error details: %s'
-Arguments: ('traces', 'otel-collector:4317', <StatusCode.UNAVAILABLE: (14, 'unavailable')>, 'errors resolving 
-otel-collector:4317: [field:hostname lookup error:Address lookup failed for otel-collector:4317 os_error: 
-UNAVAILABLE:getaddrinfo: WSA Error (Unable to retrieve error string -- 11001)]')
+Arguments: ('traces', 'localhost:4317', <StatusCode.UNAVAILABLE: (14, 'unavailable')>, 'failed to connect to all 
+addresses; last error: UNAVAILABLE: ipv4:127.0.0.1:4317: WSAGetOverlappedResult: Connection refused (Unable to 
+retrieve error string -- 10061)')
 ============================= test session starts =============================
 platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Sanab\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
+rootdir: c:\Users\Sanab\Downloads\TRABAJO BLI\proyecto-saludprevia-ips
 configfile: pyproject.toml
 plugins: anyio-4.13.0, asyncio-1.4.1.post1, cov-7.1.0
 asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -234,4 +237,4 @@ Name                                                                   Stmts   M
 proyecto-saludprevia-ips\services\api-publica\app\domain\security.py      28      5    82%   13-15, 44-45
 ----------------------------------------------------------------------------------------------------
 TOTAL                                                                     28      5    82%
-============================== 4 passed in 0.51s ==============================
+============================== 4 passed in 0.65s ==============================

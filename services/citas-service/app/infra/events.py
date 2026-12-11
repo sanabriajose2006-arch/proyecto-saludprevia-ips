@@ -4,10 +4,12 @@ import redis.asyncio as aioredis
 from opentelemetry import trace
 from app.config import settings
 
-redis_client = aioredis.from_url(settings.redis_url, decode_responses=True)
+redis_client = aioredis.from_url(settings.redis_url, decode_responses=True) if settings.redis_url else None
 
 
-async def publish_cita_creada(cita_id: str, franja_id: str, documento: str) -> str:
+async def publish_cita_creada(cita_id: str, franja_id: str, documento: str) -> str | None:
+    if not redis_client:
+        return None
     span = trace.get_current_span()
     ctx = span.get_span_context() if span else None
     trace_id = format(ctx.trace_id, "032x") if ctx and ctx.is_valid else "0" * 32

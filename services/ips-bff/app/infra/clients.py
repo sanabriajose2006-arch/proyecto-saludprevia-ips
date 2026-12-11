@@ -3,4 +3,8 @@ from app.config import settings
 
 
 def get_client() -> httpx.AsyncClient:
-    return httpx.AsyncClient(timeout=settings.http_timeout_seconds)
+    timeout = httpx.Timeout(
+        settings.http_timeout_seconds,
+        connect=settings.http_connect_timeout_seconds,
+    )
+    return httpx.AsyncClient(timeout=timeout)

@@ -17,6 +17,7 @@ def upgrade() -> None:
         sa.Column("afiliado_documento", sa.String(32), nullable=False),
         sa.Column("eps_codigo", sa.String(64), nullable=False),
         sa.Column("autorizacion_codigo", sa.String(64), nullable=True),
+        sa.Column("usuario_sub", sa.String(120), nullable=False, server_default="sistema"),
         sa.Column("estado", sa.String(32), nullable=False),
         sa.Column("creada_en", sa.DateTime(timezone=True), nullable=False),
         sa.UniqueConstraint("franja_id", name="uq_citas_franja_id"),

@@ -12,3 +12,4 @@ venv/
 *.sqlite3
 .DS_Store
 ~$*.docx
+.claves/

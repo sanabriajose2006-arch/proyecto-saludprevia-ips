@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: saludprevia-agenda
+    runtime: python
+    plan: free
+    region: ohio
+    rootDir: services/agenda-service
+    buildCommand: pip install -r ../../requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_PUBLIC_KEY
+        sync: false
+      - key: JWT_ISSUER
+        value: https://auth.saludprevia.local/realms/saludprevia
+      - key: JWT_AUDIENCE
+        value: saludprevia-api
+
+  - type: web
+    name: saludprevia-citas
+    runtime: python
+    plan: free
+    region: ohio
+    rootDir: services/citas-service
+    buildCommand: pip install -r ../../requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_PUBLIC_KEY
+        sync: false
+      - key: JWT_ISSUER
+        value: https://auth.saludprevia.local/realms/saludprevia
+      - key: JWT_AUDIENCE
+        value: saludprevia-api
+
+  - type: web
+    name: saludprevia-bff
+    runtime: python
+    plan: free
+    region: ohio
+    rootDir: services/ips-bff
+    buildCommand: pip install -r ../../requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/live
+    envVars:
+      - key: AGENDA_SERVICE_URL
+        sync: false
+      - key: CITAS_SERVICE_URL
+        sync: false
+      - key: JWT_PUBLIC_KEY
+        sync: false
+      - key: JWT_ISSUER
+        value: https://auth.saludprevia.local/realms/saludprevia
+      - key: JWT_AUDIENCE
+        value: saludprevia-api
+      - key: HTTP_TIMEOUT_SECONDS
+        value: "30.0"
+      - key: HTTP_CONNECT_TIMEOUT_SECONDS
+        value: "15.0"
