@@ -1,0 +1,10 @@
+1. Health agenda: 200 {"status":"ready","service":"agenda-service"}
+1. Health citas: 200 {"status":"ready","service":"citas-service"}
+1. Health bff: 200 {"status":"ok","service":"ips-bff","citas_circuit_breaker":"CLOSED","eps_circuit_breaker":"CLOSED"}
+2. Sin token: 401 {"detail":"Token Bearer ausente"}
+3. Sin scope: 403 {"detail":"Faltan scopes: ['agenda:leer']"}
+4. GET /v1/cupos: 200 (3 cupos)
+5. POST /v1/citas (FR-BOG-001): 201 {"cita":{"id":"CIT-BDA7A7CBCF","franja_id":"FR-BOG-001","afiliado_documento":"10203040","eps_codigo":"EPS-SANITAS","autorizacion_codigo":null,"usuario_sub":"docente-evaluador","estado":"RESERVADA","creada_en":"2026-12-11T00:38:59.275181Z"},"cupo":{"id":"FR-BOG-001","sede_id":"bogota-norte","especialidad":"Medicina General","profesional_nombre":"Dra. Laura Martínez","fecha_hora_inicio":"2026-12-12T00:00:00Z","fecha_hora_fin":"2026-12-12T00:30:00Z","disponible":false},"circuit_breaker_state":"CLOSED"}
+6. GET /v1/citas/CIT-BDA7A7CBCF (dueno): 200
+7. Anti-BOLA otro usuario: 404 {"detail":"Cita no encontrada"}
+8. DELETE /v1/citas/CIT-BDA7A7CBCF: 200 estado=CANCELADA
